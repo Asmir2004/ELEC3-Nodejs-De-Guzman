@@ -8,33 +8,65 @@ const fs = require('fs');
 // I used require('path') to manage file and folder paths.
 const path = require('path');
 
-// I used path.join() to get the correct folder path.
-const folder = path.join(__dirname, 'files'); // I created a folder named files.
-// I used mkdirSync() to creates the folder if it does not exist.
+// I used path.join() to build the path of the files folder.
+const folder = path.join(__dirname, 'files');
+// I used mkdirSync() to create the folder if it does not exist.
 fs.mkdirSync(folder, { recursive: true });
 
 // I used process.argv to get the inputs entered in the terminal.
-// I used command, fileName, and content to store the user's inputs.
-const [command, fileName, content] = process.argv.slice(2); //I used slice(2) to remove the first two default arguments.
+// slice(2) removes the first two default arguments.
+const [command, fileName, content] = process.argv.slice(2);
 
-// I created a function named createFile() to handle file creation.
+// createFile() handles file creation.
 function createFile(name, text) {
-    const filePath = path.join(folder, name); // path.join() get the complete file path (index.js).
-    fs.writeFileSync(filePath, text); //writeFileSync() creates the file and writes its content"hello".
-    console.log(`Created: ${name}`); //displays a confirmation message example: Notes.txt.
+    const filePath = path.join(folder, name); // complete path of the file
+    fs.writeFileSync(filePath, text); // creates the file and writes the content
+    console.log(`Created: ${name}`);
 }
 
-// if checks if the user entered a command.
-// If no command is entered, it displays 'Please type a command.'
+// readFile() displays the content of a file.
+function readFile(name) {
+    const filePath = path.join(folder, name);
+
+    // Show a message instead of crashing if the file is missing.
+    if (!fs.existsSync(filePath)) {
+        console.log(`Error: ${name} does not exist.`);
+        return;
+    }
+
+    console.log(fs.readFileSync(filePath, 'utf8')); // utf8 returns readable text
+}
+
+// updateFile() adds text at the end of an existing file.
+function updateFile(name, text) {
+    const filePath = path.join(folder, name);
+
+    if (!fs.existsSync(filePath)) {
+        console.log(`Error: ${name} does not exist.`);
+        return;
+    }
+
+    fs.appendFileSync(filePath, text); // keeps the old content and adds the new text
+    console.log(`Updated: ${name}`);
+}
+
+// If no command is entered, ask the user to type one.
 if (!command) {
     console.log('Please type a command.');
 
-// to checks if the command is create. For example node index.js create notes.txt "Hello"
-// It also checks if the user provided a file name. If both conditions are true, it calls the createFile() function.
+// Example: node index.js create notes.txt "Hello"
 } else if (command === 'create' && fileName) {
-    createFile(fileName, content || ''); // If no content is provided, it uses an empty string ('').
+    createFile(fileName, content || ''); // empty string if no content
 
-// else handles invalid commands or missing file names.
+// Example: node index.js read notes.txt
+} else if (command === 'read' && fileName) {
+    readFile(fileName);
+
+// Example: node index.js update notes.txt " World"
+} else if (command === 'update' && fileName) {
+    updateFile(fileName, content || '');
+
+// Handles invalid commands or missing file names.
 } else {
     console.log('Unknown command or missing file name.');
 }
