@@ -1,0 +1,23 @@
+{
+  "name": "n1-setup",
+  "version": "1.0.0",
+  "description": "Node.js Project Setup and Package Management",
+  "keywords": [
+    "nodejs",
+    "npm"
+  ],
+  "license": "ISC",
+  "author": "Yasmien Guillermo De Guzman",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "lodash": "^4.18.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
