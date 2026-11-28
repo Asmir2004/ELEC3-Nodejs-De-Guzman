@@ -1,0 +1,13 @@
+{
+  "name": "n2-calculator",
+  "version": "1.0.0",
+  "description": "Modular calculator",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "YASMIEN GUILLERMO DE GUZMAN",
+  "license": "ISC",
+  "type": "commonjs"
+}
