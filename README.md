@@ -134,6 +134,133 @@ node index.js update notes.txt " World"
 node index.js delete notes.txt
 node index.js list
 ```
+---
+
+
+# SET 2 ACTIVITIES
+
+## N4 - Basic HTTP Server
+
+**Description:**  
+A simple web server which uses the Node.js HTTP module. This allows for pages (such as Home, About and Contact) and even a 404 error message to be shown in response to client requests.
+
+**Folder:**  
+[Basic HTTP Server](set2/n4-server/)
+
+**Screenshots:**
+
+1. **Home page**
+   
+   ![Home](set2/n4-server/screenshots/N4_Screenshot1_Home.png)
+
+2. **About page**
+   
+   ![About](set2/n4-server/screenshots/N4_Screenshot2_About.png)
+
+3. **Contact Page**
+   
+   ![About](set2/n4-server/screenshots/N4_Screenshot3_Contact.png)
+
+4. **404 Page**
+   
+   ![404](set2/n4-server/screenshots/N4_Screenshot4_404.png)
+
+### How to Run
+
+Go to Terminal(vscodium), New Terminal, and enter this prompt:
+
+```bash
+node set2/n4-server/index.js
+```
+
+---
+
+## N5 - REST-style API
+
+**Description:**  
+A REST-style API using Node.js to perform basic Create, Read, Update and Delete  operations, including retrieving, adding, updating, and deleting data through HTTP requests.
+
+**Folder:**  
+[REST-style API](set2/n5-api/)
+
+**Screenshots:**
+
+1. **Get All**
+   
+   ![Get All](set2/n5-api/screenshots/N5_Screenshot1_Get_All.png)
+
+2. **Get One**
+   
+   ![Get One](set2/n5-api/screenshots/N5_Screenshot2_Get_One.png)
+
+3. **Get Not**
+   
+   ![Get Not](set2/n5-api/screenshots/N5_Screenshot3_Get_NotFound.png)
+
+4. **Post**
+   
+   ![Post](set2/n5-api/screenshots/N5_Screenshot4_Post.png)
+
+5. **Put**
+   
+   ![Put](set2/n5-api/screenshots/N5_Screenshot5_Put.png)
+
+6. **Delete**
+   
+   ![Delete](set2/n5-api/screenshots/N5_Screenshot6_Delete.png)   
+
+### How to Run
+
+Go to Terminal(vscodium), New Terminal, and enter this prompt:
+
+```bash
+node set2/n5-api/index.js
+```
+
+---
+
+## N6 - Middleware and API Testing
+
+**Description:**  
+A Node.js API using middleware to handle incoming requests, log server activities, and process Create, Read, Update and Delete operations. It also demonstrates API testing using different HTTP methods.
+
+**Folder:**  
+[Middleware and API Testing](set2/n6-middleware/)
+
+**Screenshots:**
+
+1. **Get_All**
+   
+   ![Get_All](set2/n6-middleware/screenshots/N6_Screenshot1_Get_All.png)
+
+2. **Get_One**
+   
+   ![Get_One](set2/n6-middleware/screenshots/N6_Screenshot2_Get_One.png)
+
+3. **Post**
+   
+   ![Post](set2/n6-middleware/screenshots/N6_Screenshot3_Post.png)
+
+4. **Put**
+   
+   ![Put](set2/n6-middleware/screenshots/N6_Screenshot4_Put.png)
+
+5. **Delete**
+   
+   ![Delete](set2/n6-middleware/screenshots/N6_Screenshot5_Delete.png)
+
+6. **Logger**
+   
+   ![Logger](set2/n6-middleware/screenshots/N6_Screenshot6_Logger.png)
+
+
+### How to Run
+
+Go to Terminal(vscodium), New Terminal, and enter this prompt:
+
+```bash
+node set2/n6-middleware/index.js
+```
 
 ---
 
